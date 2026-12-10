@@ -8,13 +8,13 @@ describe('BooksComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [BooksComponent]
-    })
-    .compileComponents();
-    
+      imports: [BooksComponent]
+    }).compileComponents();
+
     fixture = TestBed.createComponent(BooksComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+    await fixture.whenStable();
   });
 
   it('should create', () => {

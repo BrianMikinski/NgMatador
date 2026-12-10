@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { Profile } from './Profile';
 
@@ -7,12 +7,13 @@ import { Profile } from './Profile';
     providedIn: 'root'
 })
 export class ProfileService {
+    private http = inject(HttpClient);
 
     private profile$: BehaviorSubject<Profile>;
 
     private apiUrl = "https://localhost:52746/api/profile";
 
-    constructor(private http: HttpClient) {
+    constructor() {
 
         this.profile$ = new BehaviorSubject<Profile>(null);
 

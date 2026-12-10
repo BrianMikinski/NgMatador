@@ -1,7 +1,7 @@
-# This workflow will build a .NET project
+# Builds and tests the ASP.NET Core server and its Angular client (NgMatador/ClientApp)
 # For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-net
 
-name: .NET
+name: Build
 
 on:
   push:
@@ -15,14 +15,42 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v3
-    - name: Setup .NET
-      uses: actions/setup-dotnet@v3
+    - uses: actions/checkout@v7
+
+    # Client (Angular)
+    - name: Setup Node.js
+      uses: actions/setup-node@v6
       with:
-        dotnet-version: 6.0.x
+        node-version: 26.x
+        cache: npm
+        cache-dependency-path: NgMatador/ClientApp/package-lock.json
+    - name: Install client dependencies
+      working-directory: NgMatador/ClientApp
+      run: npm ci
+    - name: Lint client
+      working-directory: NgMatador/ClientApp
+      run: npm run lint
+    - name: Test client
+      working-directory: NgMatador/ClientApp
+      run: npm test -- --watch=false
+
+    # Server (.NET)
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v6
+      with:
+        dotnet-version: 11.0.x
     - name: Restore dependencies
       run: dotnet restore
     - name: Build
       run: dotnet build --no-restore
     - name: Test
       run: dotnet test --no-build --verbosity normal
+
+    # Publish builds the Angular app in production mode and bundles it into wwwroot
+    - name: Publish
+      run: dotnet publish NgMatador/NgMatador.csproj --configuration Release --output ${{ runner.temp }}/publish
+    - name: Upload app
+      uses: actions/upload-artifact@v6
+      with:
+        name: NgMatador
+        path: ${{ runner.temp }}/publish

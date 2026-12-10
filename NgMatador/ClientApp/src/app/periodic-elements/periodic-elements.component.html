@@ -2,7 +2,7 @@
 <div class="row">
     <div class="col-lg-6">
         <div class="mat-elevation-z8 mb-3">
-            <table mat-table class="full-width-table mt-3" matSort aria-label="Elements">
+            <table mat-table [dataSource]="dataSource" class="full-width-table mt-3" matSort aria-label="Elements">
                 <!-- Id Column -->
                 <ng-container matColumnDef="id">
                     <th mat-header-cell *matHeaderCellDef mat-sort-header>
@@ -25,7 +25,7 @@
                 <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
             </table>
             <mat-paginator #paginator
-                           [length]="dataSource?.data.length"
+                           [length]="dataSource.data.length"
                            [pageIndex]="0"
                            [pageSize]="50"
                            [pageSizeOptions]="[25, 50, 100, 250]">
