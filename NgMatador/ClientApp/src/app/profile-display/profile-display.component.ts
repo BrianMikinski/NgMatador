@@ -1,34 +1,21 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
-import { Profile } from '../profile-modal/Profile';
+import { Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { tap } from 'rxjs';
 import { ProfileService } from '../profile-modal/profile.service';
-import { Subscription } from 'rxjs';
+import { MatCard, MatCardHeader, MatCardAvatar, MatCardTitle, MatCardSubtitle, MatCardImage, MatCardContent, MatCardActions } from '@angular/material/card';
+import { MatButton } from '@angular/material/button';
 
 @Component({
-  selector: 'app-profile-display',
-  templateUrl: './profile-display.component.html',
-  styleUrl: './profile-display.component.scss'
+    selector: 'app-profile-display',
+    templateUrl: './profile-display.component.html',
+    styleUrl: './profile-display.component.scss',
+    imports: [MatCard, MatCardHeader, MatCardAvatar, MatCardTitle, MatCardSubtitle, MatCardImage, MatCardContent, MatCardActions, MatButton]
 })
-export class ProfileDisplayComponent implements OnInit, OnDestroy {
+export class ProfileDisplayComponent {
+    private profileService = inject(ProfileService);
 
-    profile: Profile;
-
-    subscription: Subscription;
-
-    constructor(private profileService: ProfileService) {
-
-    }
-
-    ngOnDestroy(): void {
-        this.subscription.unsubscribe();
-    }
-
-    ngOnInit(): void {
-
-        this.subscription = this.profileService.getProfileValue().subscribe((profile) => {
-            this.profile = profile;
-            console.log("Profile updated via observable!");
-        });   
-    }
-
-
+    /** The current profile; the subscription is cleaned up automatically when the component is destroyed. */
+    readonly profile = toSignal(this.profileService.getProfileValue().pipe(
+        tap(() => console.log("Profile updated via observable!"))
+    ));
 }

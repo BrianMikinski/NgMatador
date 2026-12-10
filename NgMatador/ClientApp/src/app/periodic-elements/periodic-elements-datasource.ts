@@ -56,13 +56,11 @@ export class AmoritDataSource extends DataSource<PeriodicElement> {
   connect(): Observable<PeriodicElement[]> {
     // Combine everything that affects the rendered data into one update
     // stream for the data-table to consume.
-    const dataMutations = [
+    return merge(
       observableOf(this.data),
       this.paginator.page,
       this.sort.sortChange
-    ];
-
-    return merge(...dataMutations).pipe(map(() => {
+    ).pipe(map(() => {
       return this.getPagedData(this.getSortedData([...this.data]));
     }));
   }

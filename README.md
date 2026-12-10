@@ -1,5 +1,5 @@
 # ngMatador
-Testing Angular 14 and the Angular Material Library. This solution has been upgraded from the default Visual Studio Angular 6 templates to Angular 14 with Material 14.
+Testing Angular 22 and the Angular Material Library. This solution has been upgraded from the default Visual Studio Angular 6 templates to Angular 22 with Material 22 (requires Node.js ^22.22.3, ^24.15.0 or >=26).
 
 ### Be sure to following the material guide to make sure you add the correct themes, iconography, etc
 

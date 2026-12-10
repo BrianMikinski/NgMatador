@@ -8,17 +8,17 @@
     </mat-card-header>
     <img mat-card-image src="https://material.angular.io/assets/img/examples/shiba2.jpg" alt="Photo of a Shiba Inu">
     <mat-card-content>
-        @if(profile){
+        @if(profile(); as profile){
 
         <span>
-            <label>
+            <span class="profile-label">
                 First Name
-            </label>
+            </span>
             {{profile.firstName}}
         </span>
         <br />
         <span>
-            <label>Last Name</label>
+            <span class="profile-label">Last Name</span>
             {{profile.lastName}}
         </span>
 

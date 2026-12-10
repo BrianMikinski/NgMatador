@@ -8,13 +8,13 @@ describe('AllComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [AllComponent]
-    })
-    .compileComponents();
-    
+      imports: [AllComponent]
+    }).compileComponents();
+
     fixture = TestBed.createComponent(AllComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+    await fixture.whenStable();
   });
 
   it('should create', () => {
